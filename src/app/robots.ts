@@ -12,6 +12,11 @@ export default function robots(): MetadataRoute.Robots {
         disallow: DISALLOWED_PATHS,
       },
       {
+        userAgent: "Googlebot-Image",
+        allow: "/",
+        disallow: DISALLOWED_PATHS,
+      },
+      {
         userAgent: "Bingbot",
         allow: "/",
         disallow: DISALLOWED_PATHS,
