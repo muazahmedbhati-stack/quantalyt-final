@@ -17,6 +17,10 @@ const hiddenState: Record<RevealVariant, string> = {
   scale: "scale-[0.98] translate-y-2 opacity-0",
 };
 
+/**
+ * Renders visible in initial SSR HTML (avoiding hidden-content SEO penalties)
+ * and smoothly animates off-screen blocks as visitors scroll them into view.
+ */
 export function Reveal({
   children,
   className = "",
@@ -24,22 +28,26 @@ export function Reveal({
   variant = "up",
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
-      setVisible(true);
+    if (prefersReduced) return;
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95) {
       return;
     }
+
+    setHidden(true);
 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
-          setVisible(true);
+          setHidden(false);
           observer.disconnect();
         }
       },
@@ -55,7 +63,7 @@ export function Reveal({
       ref={ref}
       style={{ transitionDelay: `${delayMs}ms` }}
       className={`transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] ${
-        visible ? "translate-y-0 scale-100 opacity-100" : hiddenState[variant]
+        hidden ? hiddenState[variant] : "translate-y-0 scale-100 opacity-100"
       } ${className}`}
     >
       {children}

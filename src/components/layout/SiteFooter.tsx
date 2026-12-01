@@ -77,14 +77,14 @@ export function SiteFooter() {
 
           {/* Commercial Service Hubs */}
           <div className="col-span-1 md:col-span-3">
-            <h2 className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[#A1A1AA]">
+            <h2 className="font-mono-label text-xs uppercase tracking-[0.14em] text-[#A1A1AA]">
               AI &amp; Web Services
             </h2>
-            <ul className="mt-3.5 space-y-1.5 text-[13px]">
+            <ul className="mt-3.5 space-y-1 text-sm">
               <li>
                 <Link
                   href="/services"
-                  className="inline-flex min-h-7 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
+                  className="inline-flex min-h-10 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
                 >
                   All AI &amp; Web Services
                 </Link>
@@ -93,7 +93,7 @@ export function SiteFooter() {
                 <li key={hub.slug}>
                   <Link
                     href={`/services/${hub.slug}`}
-                    className="inline-flex min-h-7 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
+                    className="inline-flex min-h-10 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
                   >
                     {hub.navLabel}
                   </Link>
@@ -104,14 +104,14 @@ export function SiteFooter() {
 
           {/* Pakistan City Hubs */}
           <div className="col-span-1 md:col-span-3">
-            <h2 className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[#A1A1AA]">
+            <h2 className="font-mono-label text-xs uppercase tracking-[0.14em] text-[#A1A1AA]">
               Pakistan &amp; Regional Hubs
             </h2>
-            <ul className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px]">
+            <ul className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
               <li className="col-span-2">
                 <Link
                   href="/locations"
-                  className="inline-flex min-h-7 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
+                  className="inline-flex min-h-10 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
                 >
                   All Regions Directory
                 </Link>
@@ -119,7 +119,7 @@ export function SiteFooter() {
               <li className="col-span-2">
                 <Link
                   href="/locations/pakistan"
-                  className="inline-flex min-h-7 items-center font-medium text-white transition-all duration-200 hover:translate-x-0.5 hover:text-[#C79AFF]"
+                  className="inline-flex min-h-10 items-center font-medium text-white transition-all duration-200 hover:translate-x-0.5 hover:text-[#C79AFF]"
                 >
                   Pakistan Overview
                 </Link>
@@ -128,7 +128,7 @@ export function SiteFooter() {
                 <li key={city.slug}>
                   <Link
                     href={`/locations/${city.slug}`}
-                    className="inline-flex min-h-7 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
+                    className="inline-flex min-h-10 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
                   >
                     {city.city}
                   </Link>
@@ -140,14 +140,14 @@ export function SiteFooter() {
           {/* Studio, Social & Legal */}
           <div className="col-span-2 grid grid-cols-2 gap-8 md:col-span-2 md:grid-cols-1 md:gap-6">
             <div>
-              <h2 className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[#A1A1AA]">
+              <h2 className="font-mono-label text-xs uppercase tracking-[0.14em] text-[#A1A1AA]">
                 Proof, Journal &amp; Legal
               </h2>
-              <ul className="mt-3.5 space-y-1.5 text-[13px]">
+              <ul className="mt-3.5 space-y-1 text-sm">
                 <li>
                   <Link
                     href="/case-studies"
-                    className="inline-flex min-h-7 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
+                    className="inline-flex min-h-10 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
                   >
                     Case Studies
                   </Link>
@@ -155,7 +155,7 @@ export function SiteFooter() {
                 <li>
                   <Link
                     href="/blog"
-                    className="inline-flex min-h-7 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
+                    className="inline-flex min-h-10 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
                   >
                     Engineering Blog
                   </Link>
@@ -163,7 +163,7 @@ export function SiteFooter() {
                 <li>
                   <Link
                     href="/work"
-                    className="inline-flex min-h-7 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
+                    className="inline-flex min-h-10 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
                   >
                     Selected Work
                   </Link>
@@ -171,7 +171,7 @@ export function SiteFooter() {
                 <li>
                   <Link
                     href="/ai-lab"
-                    className="inline-flex min-h-7 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
+                    className="inline-flex min-h-10 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
                   >
                     Quantalyt AI Lab
                   </Link>
@@ -179,7 +179,7 @@ export function SiteFooter() {
                 <li>
                   <Link
                     href="/about"
-                    className="inline-flex min-h-7 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
+                    className="inline-flex min-h-10 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
                   >
                     About Quantalyt
                   </Link>
@@ -187,7 +187,7 @@ export function SiteFooter() {
                 <li>
                   <Link
                     href="/contact"
-                    className="inline-flex min-h-7 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
+                    className="inline-flex min-h-10 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
                   >
                     Contact &amp; Booking
                   </Link>
@@ -195,7 +195,7 @@ export function SiteFooter() {
                 <li>
                   <Link
                     href="/privacy-policy"
-                    className="inline-flex min-h-7 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
+                    className="inline-flex min-h-10 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
                   >
                     Privacy Policy
                   </Link>
@@ -203,7 +203,7 @@ export function SiteFooter() {
                 <li>
                   <Link
                     href="/terms-of-service"
-                    className="inline-flex min-h-7 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
+                    className="inline-flex min-h-10 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
                   >
                     Terms of Service
                   </Link>
@@ -211,7 +211,7 @@ export function SiteFooter() {
                 <li>
                   <Link
                     href="/cookie-policy"
-                    className="inline-flex min-h-7 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
+                    className="inline-flex min-h-10 items-center text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
                   >
                     Cookie Policy
                   </Link>
@@ -220,7 +220,7 @@ export function SiteFooter() {
                   <button
                     type="button"
                     onClick={openPreferences}
-                    className="inline-flex min-h-7 items-center text-left text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white cursor-pointer"
+                    className="inline-flex min-h-10 items-center text-left text-[#A1A1AA] transition-all duration-200 hover:translate-x-0.5 hover:text-white cursor-pointer"
                   >
                     Cookie Preferences
                   </button>
