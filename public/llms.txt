@@ -1,0 +1,52 @@
+# Quantalyt
+
+> Quantalyt is an AI automation agency and custom web development studio serving ambitious companies across Pakistan and international markets (United States, United Kingdom, United Arab Emirates, Europe, and Australia).
+
+Quantalyt engineers production Next.js and React web platforms, low-latency AI voice agents, knowledge-grounded RAG chatbots, headless e-commerce storefronts, automated B2B lead enrichment pipelines, and bespoke SaaS MVPs with strict TypeScript schema guardrails and full source-code ownership.
+
+## Core Commercial Services
+- [Services Hub](https://quantalyt.com/services): Overview of Quantalyt's AI Voice Agents, AI Chatbots, Lead Generation, and Custom AI Tools.
+- [AI Automation Agency](https://quantalyt.com/services/ai-automation-agency): Deterministic LLM workflows, RFQ/document extraction, CRM sync, and multi-channel lead pipelines.
+- [Custom Web Development Agency](https://quantalyt.com/services/web-development-agency): Server-rendered Next.js, React, and TypeScript websites engineered for Core Web Vitals, technical SEO, and conversion.
+- [AI Chatbots & Voice Agents](https://quantalyt.com/services/ai-chatbots-voice-agents): 24/7 inbound/outbound AI voice booking and source-cited RAG web chatbots with warm human escalation.
+- [SaaS & MVP Development](https://quantalyt.com/services/saas-mvp-development): Full-stack Next.js SaaS applications, role-gated internal AI workspaces, and production APIs.
+- [E-Commerce Development](https://quantalyt.com/services/ecommerce-development): Custom Next.js storefronts, headless Shopify builds, COD verification workflows, and B2B wholesale portals.
+
+## Regional & Pakistan City Hubs
+- [Locations Directory](https://quantalyt.com/locations): Global timezone overlap (UAE, UK, Europe, US, Australia) and Pakistan regional hub overview.
+- [Pakistan AI & Web Agency Hub](https://quantalyt.com/locations/pakistan): National hub coordinating delivery across Pakistan's major economic centers in PKT (UTC+5).
+- [Lahore](https://quantalyt.com/locations/lahore): Headless Next.js e-commerce, SaaS onboarding copilots, and digital agency automation.
+- [Karachi](https://quantalyt.com/locations/karachi): Fintech compliance chatbots, maritime logistics document extraction, and enterprise portals.
+- [Islamabad](https://quantalyt.com/locations/islamabad): Accessible Next.js portals, real estate lead systems, source-cited policy/RFP RAG copilots, and SaaS MVPs.
+- [Rawalpindi](https://quantalyt.com/locations/rawalpindi): 24/7 clinic & diagnostic voice receptionists, real estate lead triage, and mobile-first service sites.
+- [Faisalabad](https://quantalyt.com/locations/faisalabad): B2B textile export portals, automated buyer RFQ parsing, and merchandising workflows.
+- [Sialkot](https://quantalyt.com/locations/sialkot): Surgical, sports, and leather export catalogs in Next.js plus 24/7 international distributor qualification bots.
+- [Gujrat](https://quantalyt.com/locations/gujrat): Industrial fan & ceramics dealer ordering portals and automated warranty intake workflows.
+- [Multan](https://quantalyt.com/locations/multan): Agribusiness dealer portals, weighbridge/invoice extraction, and regional hospital booking bots.
+- [Peshawar](https://quantalyt.com/locations/peshawar): KP startup MVPs, specialty export showcases, and bilingual service inquiry automation.
+
+## Proof, Case Studies, Engineering Journal & AI Lab
+- [Case Studies & Live Demos](https://quantalyt.com/case-studies): Technical blueprints, evaluation benchmarks, and interactive live demos (transparently labeled Concept Architecture until verified client metrics are added).
+- [Selected Work](https://quantalyt.com/work): Technical portfolio directory.
+- [Quantalyt Engineering Blog](https://quantalyt.com/blog): Cost guides, Next.js vs. WordPress comparisons, and AI deployment playbooks.
+  - [Custom Web Development Cost in Pakistan vs. Global Agencies](https://quantalyt.com/blog/custom-web-development-cost-pakistan-vs-global)
+  - [AI Automation vs. No-Code Prompt Wrappers](https://quantalyt.com/blog/ai-automation-vs-no-code-wrappers)
+  - [Next.js vs. WordPress for Pakistan Brands](https://quantalyt.com/blog/nextjs-vs-wordpress-pakistan-businesses)
+  - [AI Voice Agents vs. RAG Chatbots Playbook](https://quantalyt.com/blog/ai-voice-agents-vs-rag-chatbots-playbook)
+  - [B2B Export Portals & RFQ AI for Sialkot & Faisalabad](https://quantalyt.com/blog/sialkot-faisalabad-b2b-export-portals-guide)
+- [Quantalyt AI Lab](https://quantalyt.com/ai-lab): Interactive browser-local workflow tools including Automation Scope Mapper, Lead Qualification Rubric Designer, and Voice Call Flow Builder.
+- [About Quantalyt](https://quantalyt.com/about): Studio engineering philosophy and tech stack.
+- [Contact & Global Booking](https://quantalyt.com/contact): Project scoping, discovery booking, and direct WhatsApp channel.
+- [XML Sitemap](https://quantalyt.com/sitemap.xml): Canonical indexable URL index.
+
+## Engineering Stack & Differentiators
+- Frontend & Full-Stack: Next.js (App Router, SSG/SSR), React 19, TypeScript, Tailwind CSS v4, Headless Shopify.
+- AI Engineering: Retrieval-Augmented Generation (RAG) with strict citation boundaries, deterministic JSON schema validation, and human-in-the-loop approval gates.
+- SEO & Performance: HTML-first rendering, connected JSON-LD `@graph` entity schemas, Core Web Vitals optimization (AVIF/WebP, explicit layout dimensions, preloaded fonts).
+- Ownership: Clients retain full source code and infrastructure ownership with zero proprietary agency lock-in.
+
+## Contact & Timezone
+- Website: https://quantalyt.com
+- Inquiry & Booking Page: https://quantalyt.com/contact
+- Primary Timezone: Pakistan Standard Time (PKT, UTC+5), overlapping live with UAE, UK, and European markets plus scheduled US and Australia sync windows.
+- Languages: English and Urdu.

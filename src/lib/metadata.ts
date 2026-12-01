@@ -6,6 +6,13 @@ interface BuildMetadataOptions {
   description: string;
   path: string;
   noIndex?: boolean;
+  ogType?: "website" | "article";
+}
+
+function normalizePath(path: string): string {
+  if (!path || path === "/") return "";
+  const cleaned = path.trim().replace(/\/+$/, "").toLowerCase();
+  return cleaned.startsWith("/") ? cleaned : `/${cleaned}`;
 }
 
 export function buildPageMetadata({
@@ -13,36 +20,45 @@ export function buildPageMetadata({
   description,
   path,
   noIndex = false,
+  ogType = "website",
 }: BuildMetadataOptions): Metadata {
-  const canonicalUrl = `${siteConfig.url}${path === "/" ? "" : path}`;
+  const normalizedPath = normalizePath(path);
+  const canonicalUrl = `${siteConfig.url}${normalizedPath}`;
+  const fullTitle = title.includes(siteConfig.name)
+    ? title
+    : `${title} | ${siteConfig.name}`;
 
   return {
-    title,
-    description,
-    alternates: {
-      canonical: canonicalUrl,
+    title: {
+      absolute: fullTitle,
     },
+    description,
+    alternates: noIndex
+      ? undefined
+      : {
+          canonical: canonicalUrl,
+        },
     openGraph: {
-      title: `${title} | ${siteConfig.name}`,
+      title: fullTitle,
       description,
       url: canonicalUrl,
       siteName: siteConfig.name,
-      type: "website",
+      type: ogType,
       locale: "en_US",
       images: [
         {
-          url: "/brand/quantalyt-og.png",
+          url: `${siteConfig.url}/brand/quantalyt-og.png`,
           width: 1200,
           height: 630,
-          alt: "Quantalyt — AI Automation Agency & Technology Studio",
+          alt: `${siteConfig.name} — AI Automation & Web Development Agency`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | ${siteConfig.name}`,
+      title: fullTitle,
       description,
-      images: ["/brand/quantalyt-og.png"],
+      images: [`${siteConfig.url}/brand/quantalyt-og.png`],
     },
     robots: noIndex
       ? {
@@ -52,6 +68,13 @@ export function buildPageMetadata({
       : {
           index: true,
           follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-video-preview": -1,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+          },
         },
   };
 }

@@ -661,7 +661,7 @@ function ReadinessMatrixTool() {
           <span className="font-mono-label text-[10px] uppercase tracking-wider text-[#8B2CFF]">
             Diagnostic Output
           </span>
-          <h3 className="mt-3 text-2xl font-semibold text-white">{recommendation}</h3>
+          <h2 className="mt-3 text-2xl font-semibold text-white">{recommendation}</h2>
           <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">{note}</p>
         </div>
 

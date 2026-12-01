@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
+import { buildRootEntityGraph } from "@/lib/schema";
+import { JsonLdGraph } from "@/components/seo/JsonLdGraph";
 import { ConsentProvider } from "@/components/privacy/ConsentProvider";
 import { CookieConsentBanner } from "@/components/privacy/CookieConsentBanner";
 import { AnalyticsGate } from "@/components/privacy/AnalyticsGate";
@@ -13,6 +15,7 @@ const plusJakarta = localFont({
   weight: "400 700",
   variable: "--font-sans",
   display: "swap",
+  preload: true,
 });
 
 const jetbrainsMono = localFont({
@@ -20,40 +23,44 @@ const jetbrainsMono = localFont({
   weight: "400 500",
   variable: "--font-mono",
   display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Quantalyt — AI Automation Agency & Technology Studio",
+    default: "AI Automation & Web Development Agency | Quantalyt",
     template: "%s | Quantalyt",
   },
   description:
-    "Quantalyt builds AI voice agents, intelligent chatbots, lead generation systems, and custom AI tools engineered for measurable business outcomes.",
+    "Quantalyt builds custom Next.js websites, AI voice agents, chatbots, and workflow automation for ambitious companies across Pakistan and global markets.",
   applicationName: "Quantalyt",
+  verification: siteConfig.gscVerification
+    ? { google: siteConfig.gscVerification }
+    : undefined,
   openGraph: {
-    title: "Quantalyt — AI Automation Agency & Technology Studio",
+    title: "AI Automation & Web Development Agency | Quantalyt",
     description:
-      "Voice agents, intelligent chatbots, and automation systems designed to turn opportunities into measurable business outcomes.",
+      "Custom Next.js web engineering, AI voice agents, chatbots, and workflow automation for Pakistan and global businesses.",
     url: siteConfig.url,
     siteName: "Quantalyt",
     type: "website",
     locale: "en_US",
     images: [
       {
-        url: "/brand/quantalyt-og.png",
+        url: `${siteConfig.url}/brand/quantalyt-og.png`,
         width: 1200,
         height: 630,
-        alt: "Quantalyt",
+        alt: "Quantalyt — AI Automation & Web Development Agency",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Quantalyt — AI Automation Agency & Technology Studio",
+    title: "AI Automation & Web Development Agency | Quantalyt",
     description:
-      "Voice agents, intelligent chatbots, and automation systems designed to turn opportunities into measurable business outcomes.",
-    images: ["/brand/quantalyt-og.png"],
+      "Custom Next.js web engineering, AI voice agents, chatbots, and workflow automation for Pakistan and global businesses.",
+    images: [`${siteConfig.url}/brand/quantalyt-og.png`],
   },
 };
 
@@ -67,22 +74,12 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const orgJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: siteConfig.name,
-    url: siteConfig.url,
-    description: siteConfig.positioning,
-    logo: `${siteConfig.url}/brand/quantalyt-q.png`,
-  };
+  const rootEntityGraph = buildRootEntityGraph();
 
   return (
     <html lang="en" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-dvh bg-[#050505] text-white antialiased selection:bg-[#8B2CFF]/35">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
-        />
+        <JsonLdGraph data={rootEntityGraph} />
         <ConsentProvider>
           <AnalyticsGate />
           <div className="flex min-h-dvh flex-col">

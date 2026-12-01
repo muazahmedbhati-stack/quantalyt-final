@@ -4,11 +4,22 @@ import { QuantalytLogo } from "@/components/brand/QuantalytLogo";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata = buildPageMetadata({
-  title: "Page Not Found",
-  description: "The page you are looking for does not exist or may have moved.",
+  title: "Page Not Found | Quantalyt",
+  description: "The requested Quantalyt page does not exist or may have moved. Explore our AI automation and web engineering hubs.",
   path: "/404",
   noIndex: true,
 });
+
+const recoveryLinks = [
+  { label: "AI Automation Agency", href: "/services/ai-automation-agency" },
+  { label: "Web Development Agency", href: "/services/web-development-agency" },
+  { label: "E-Commerce Development", href: "/services/ecommerce-development" },
+  { label: "Pakistan & Global Locations", href: "/locations" },
+  { label: "Case Studies", href: "/case-studies" },
+  { label: "Engineering Blog", href: "/blog" },
+  { label: "Quantalyt AI Lab", href: "/ai-lab" },
+  { label: "Contact & Booking", href: "/contact" },
+] as const;
 
 export default function NotFound() {
   return (
@@ -35,24 +46,40 @@ export default function NotFound() {
         </h1>
 
         <p className="mt-4 max-w-md text-base leading-relaxed text-[#A1A1AA]">
-          The page you&apos;re looking for doesn&apos;t exist or may have moved.
+          The page you&apos;re looking for doesn&apos;t exist or may have moved. Use the links below
+          to jump directly to our core engineering hubs.
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
           <Link
             href="/"
-            className="inline-flex h-11 items-center justify-center bg-[#8B2CFF] px-6 text-sm font-medium text-white transition-colors hover:bg-[#5B20FF]"
+            className="q-btn-primary inline-flex min-h-12 items-center justify-center bg-[#8B2CFF] px-6 text-sm font-medium text-white hover:bg-[#5B20FF]"
           >
-            Return Home
+            Return to Quantalyt Home
           </Link>
           <Link
             href="/services"
-            className="inline-flex h-11 items-center justify-center gap-2 border border-[#24242C] bg-[#101014] px-6 text-sm font-medium text-white transition-colors hover:border-[#A1A1AA]"
+            className="q-btn-secondary inline-flex min-h-12 items-center justify-center gap-2 border border-[#24242C] bg-[#101014] px-6 text-sm font-medium text-white hover:border-[#A1A1AA]"
           >
-            <span>Explore Services</span>
+            <span>Explore AI &amp; Web Services</span>
             <ArrowRight className="h-4 w-4 text-[#8B2CFF]" aria-hidden="true" />
           </Link>
         </div>
+
+        <nav
+          aria-label="Helpful navigation links"
+          className="mt-10 flex flex-wrap justify-center gap-2 border-t border-[#24242C] pt-8"
+        >
+          {recoveryLinks.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="inline-flex min-h-12 items-center border border-[#24242C] bg-[#101014] px-4 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-[#8B2CFF] hover:text-white"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
       </div>
     </section>
   );

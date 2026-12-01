@@ -3,9 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { buildPageMetadata } from "@/lib/metadata";
+import { buildBreadcrumbNode, buildGraphDocument, buildWebPageNode } from "@/lib/schema";
 import { getProjectBySlug, projectsData } from "@/data/projects";
+import { JsonLdGraph } from "@/components/seo/JsonLdGraph";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { ProjectVisualPreview } from "@/components/home/ProjectVisualPreview";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return projectsData.map((project) => ({ slug: project.slug }));
@@ -20,15 +25,15 @@ export async function generateMetadata({
   const project = getProjectBySlug(slug);
   if (!project) {
     return buildPageMetadata({
-      title: "Project Not Found",
-      description: "The requested project architecture could not be found.",
+      title: "Project Not Found | Quantalyt",
+      description: "The requested Quantalyt project architecture could not be found.",
       path: `/work/${slug}`,
       noIndex: true,
     });
   }
 
   return buildPageMetadata({
-    title: project.name,
+    title: `${project.name} | Quantalyt`,
     description: project.shortDescription,
     path: `/work/${project.slug}`,
   });
@@ -46,25 +51,46 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
+  const pagePath = `/work/${project.slug}`;
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "Work", path: "/work" },
+    { name: project.name, path: pagePath },
+  ];
+
+  const schemaGraph = buildGraphDocument([
+    buildWebPageNode({
+      path: pagePath,
+      name: `${project.name} | Quantalyt`,
+      description: project.shortDescription,
+    }),
+    buildBreadcrumbNode(breadcrumbs),
+  ]);
+
   return (
     <>
+      <JsonLdGraph data={schemaGraph} />
+
       <section className="relative overflow-hidden border-b border-[#24242C] bg-[#050505] py-16 sm:py-24">
+        <div aria-hidden="true" className="q-grid-backdrop pointer-events-none absolute inset-0" />
         <div aria-hidden="true" className="q-radial-stage pointer-events-none absolute inset-0" />
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs items={breadcrumbs} />
+
           <Link
             href="/work"
-            className="inline-flex items-center gap-2 text-xs font-medium text-[#A1A1AA] transition-colors hover:text-white"
+            className="inline-flex min-h-10 items-center gap-2 text-xs font-medium text-[#A1A1AA] transition-colors hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Back to Work</span>
+            <span>Back to All Architectures</span>
           </Link>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <span className="border border-[#24242C] bg-[#101014] px-3 py-1 font-mono-label text-[11px] uppercase tracking-wider text-[#8B2CFF]">
               {project.statusLabel}
             </span>
             <span className="font-mono-label text-xs text-[#A1A1AA]">{project.industry}</span>
-            <span className="font-mono-label text-xs text-[#71717A]">/</span>
+            <span className="font-mono-label text-xs text-[#A1A1AA]">/</span>
             <span className="font-mono-label text-xs text-[#A1A1AA]">{project.solutionType}</span>
           </div>
 
@@ -86,7 +112,7 @@ export default async function ProjectDetailPage({
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="space-y-8 lg:col-span-7">
               <div className="border border-[#24242C] bg-[#101014] p-7">
-                <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[#71717A]">
+                <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[#A1A1AA]">
                   Problem Addressed
                 </p>
                 <p className="mt-3 text-base leading-relaxed text-white/95">
@@ -116,7 +142,7 @@ export default async function ProjectDetailPage({
                         </span>
                         <h3 className="text-base font-semibold text-white">{stage.title}</h3>
                       </div>
-                      <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">{stage.detail}</p>
+                      <p className="mt-2 text-base leading-relaxed text-[#A1A1AA]">{stage.detail}</p>
                     </div>
                   ))}
                 </div>
@@ -150,14 +176,14 @@ export default async function ProjectDetailPage({
                 <div className="mt-8 border-t border-[#24242C] pt-6">
                   <Link
                     href={`/contact?service=${project.serviceSlug}`}
-                    className="inline-flex h-11 w-full items-center justify-center gap-2 bg-[#8B2CFF] px-5 text-sm font-medium text-white transition-colors hover:bg-[#5B20FF]"
+                    className="q-btn-primary inline-flex min-h-12 w-full items-center justify-center gap-2 bg-[#8B2CFF] px-5 text-sm font-medium text-white hover:bg-[#5B20FF]"
                   >
-                    <span>Build a Similar System</span>
+                    <span>Build a Similar {project.solutionType} System</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <Link
                     href={`/services#${project.serviceSlug}`}
-                    className="mt-3 inline-flex h-10 w-full items-center justify-center border border-[#24242C] bg-[#050505] px-5 text-xs font-medium text-[#A1A1AA] transition-colors hover:text-white"
+                    className="q-btn-secondary mt-3 inline-flex min-h-12 w-full items-center justify-center border border-[#24242C] bg-[#050505] px-5 text-xs font-medium text-[#A1A1AA] hover:text-white"
                   >
                     Explore {project.solutionType} Service
                   </Link>

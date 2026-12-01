@@ -2,13 +2,27 @@
 
 import { useEffect, useRef, useState } from "react";
 
+type RevealVariant = "up" | "fade" | "scale";
+
 interface RevealProps {
   children: React.ReactNode;
   className?: string;
   delayMs?: number;
+  variant?: RevealVariant;
 }
 
-export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
+const hiddenState: Record<RevealVariant, string> = {
+  up: "translate-y-4 opacity-0",
+  fade: "opacity-0",
+  scale: "scale-[0.98] translate-y-2 opacity-0",
+};
+
+export function Reveal({
+  children,
+  className = "",
+  delayMs = 0,
+  variant = "up",
+}: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -29,7 +43,7 @@ export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.06, rootMargin: "0px 0px -18px 0px" }
     );
 
     observer.observe(el);
@@ -40,8 +54,8 @@ export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
     <div
       ref={ref}
       style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+      className={`transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] ${
+        visible ? "translate-y-0 scale-100 opacity-100" : hiddenState[variant]
       } ${className}`}
     >
       {children}

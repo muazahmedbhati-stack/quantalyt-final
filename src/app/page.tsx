@@ -1,24 +1,42 @@
 import { buildPageMetadata } from "@/lib/metadata";
+import { buildFaqNode, buildGraphDocument, buildWebPageNode } from "@/lib/schema";
+import { homeFaqs } from "@/data/home-seo";
+import { JsonLdGraph } from "@/components/seo/JsonLdGraph";
 import { HeroSection } from "@/components/home/HeroSection";
 import { ServicesShowcase } from "@/components/home/ServicesShowcase";
 import { SelectedWorkSection } from "@/components/home/SelectedWorkSection";
 import { AiLabPreviewSection } from "@/components/home/AiLabPreviewSection";
+import { HomeSeoSections } from "@/components/home/HomeSeoSections";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 
+const HOME_TITLE = "AI Automation & Web Development Agency | Quantalyt";
+const HOME_DESCRIPTION =
+  "Quantalyt builds custom Next.js websites, AI voice agents, grounded chatbots, and workflow automation for businesses across Pakistan and global markets.";
+
 export const metadata = buildPageMetadata({
-  title: "Quantalyt — AI Automation Agency & Technology Studio",
-  description:
-    "Intelligent AI systems that automate conversations, capture opportunities, and accelerate business growth.",
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   path: "/",
 });
 
 export default function HomePage() {
+  const homeSchema = buildGraphDocument([
+    buildWebPageNode({
+      path: "/",
+      name: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+    }),
+    buildFaqNode(homeFaqs),
+  ]);
+
   return (
     <>
+      <JsonLdGraph data={homeSchema} />
       <HeroSection />
       <ServicesShowcase />
       <SelectedWorkSection />
       <AiLabPreviewSection />
+      <HomeSeoSections />
       <FinalCtaSection />
     </>
   );

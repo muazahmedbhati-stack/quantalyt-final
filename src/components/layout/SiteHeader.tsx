@@ -10,14 +10,34 @@ import { QuantalytLogo } from "@/components/brand/QuantalytLogo";
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
+    let rafId = 0;
+    const updateScroll = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      setScrolled(y > 12);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateScroll);
+      }
+    };
+
+    updateScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -37,37 +57,33 @@ export function SiteHeader() {
     <header
       className={`sticky top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-300 ${
         scrolled || mobileOpen
-          ? "border-b border-[#24242C]/90 bg-[#050505]/85 backdrop-blur-xl"
-          : "border-b border-transparent bg-[#050505]/30 backdrop-blur-[2px]"
+          ? "border-b border-[#24242C]/90 bg-[#050505]/88 backdrop-blur-xl"
+          : "border-b border-transparent bg-[#050505]/40 backdrop-blur-[3px]"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           aria-label="Quantalyt Home"
-          className="flex shrink-0 items-center transition-opacity hover:opacity-85"
+          className="flex min-h-12 shrink-0 items-center transition-opacity duration-200 hover:opacity-85"
         >
           <QuantalytLogo variant="full" size="md" priority />
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
           {siteConfig.navItems.map((item) => {
             const active = isActive(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative py-1 text-[13px] font-medium tracking-[-0.01em] transition-colors ${
-                  active ? "text-white" : "text-[#A1A1AA] hover:text-white"
+                className={`relative py-2 text-[13px] font-medium tracking-[-0.01em] transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:origin-left after:bg-[#8B2CFF] after:transition-transform after:duration-250 after:ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  active
+                    ? "text-white after:scale-x-100"
+                    : "text-[#A1A1AA] hover:text-white after:scale-x-0 hover:after:scale-x-100"
                 }`}
               >
                 {item.label}
-                {active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-[2px] h-[1.5px] bg-[#8B2CFF]"
-                  />
-                )}
               </Link>
             );
           })}
@@ -76,7 +92,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="hidden h-9 items-center justify-center bg-[#8B2CFF] px-4 text-[13px] font-medium text-white transition-all hover:bg-[#5B20FF] active:scale-[0.98] md:inline-flex"
+            className="q-btn-primary hidden min-h-10 items-center justify-center bg-[#8B2CFF] px-4 text-[13px] font-medium text-white hover:bg-[#5B20FF] active:scale-[0.98] md:inline-flex"
           >
             Let&apos;s Talk
           </Link>
@@ -86,19 +102,35 @@ export function SiteHeader() {
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center border border-[#24242C] bg-[#101014] text-white transition-colors hover:border-[#A1A1AA] md:hidden cursor-pointer"
+            className="inline-flex h-12 w-12 items-center justify-center border border-[#24242C] bg-[#101014] text-white transition-colors hover:border-[#A1A1AA] md:hidden cursor-pointer"
           >
             {mobileOpen ? (
-              <X className="h-4 w-4" aria-hidden="true" />
+              <X className="h-5 w-5 transition-transform duration-200" aria-hidden="true" />
             ) : (
-              <Menu className="h-4 w-4" aria-hidden="true" />
+              <Menu className="h-5 w-5 transition-transform duration-200" aria-hidden="true" />
             )}
           </button>
         </div>
       </div>
 
-      {mobileOpen && (
-        <div className="border-t border-[#24242C] bg-[#050505] md:hidden">
+      {/* Scroll progress hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] overflow-hidden"
+      >
+        <div
+          style={{ transform: `scaleX(${scrollProgress})` }}
+          className="h-full w-full origin-left bg-gradient-to-r from-[#5B20FF] via-[#8B2CFF] to-[#C79AFF] transition-opacity duration-200"
+        />
+      </div>
+
+      {/* Mobile navigation drawer kept directly in DOM for Googlebot Smartphone */}
+      <div
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${
+          mobileOpen ? "grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden border-t border-[#24242C] bg-[#050505]">
           <nav
             aria-label="Mobile navigation"
             className="mx-auto max-h-[calc(100dvh-4rem)] max-w-6xl overflow-y-auto px-4 py-6 sm:px-6"
@@ -108,8 +140,8 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center justify-between py-3.5 text-base font-medium ${
-                    isActive(item.href) ? "text-white" : "text-[#A1A1AA]"
+                  className={`flex min-h-12 items-center justify-between py-3 text-base font-medium transition-colors ${
+                    isActive(item.href) ? "text-white" : "text-[#A1A1AA] hover:text-white"
                   }`}
                 >
                   <span>{item.label}</span>
@@ -123,14 +155,14 @@ export function SiteHeader() {
             <div className="mt-6">
               <Link
                 href="/contact"
-                className="inline-flex h-11 w-full items-center justify-center bg-[#8B2CFF] px-5 text-sm font-medium text-white transition-colors hover:bg-[#5B20FF]"
+                className="q-btn-primary inline-flex min-h-12 w-full items-center justify-center bg-[#8B2CFF] px-5 text-sm font-medium text-white hover:bg-[#5B20FF]"
               >
                 Let&apos;s Talk
               </Link>
             </div>
           </nav>
         </div>
-      )}
+      </div>
     </header>
   );
 }

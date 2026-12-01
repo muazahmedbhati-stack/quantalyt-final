@@ -99,7 +99,11 @@ export function ServicesInteractivePreview() {
   const current = tabs.find((t) => t.slug === activeSlug) ?? tabs[0];
 
   return (
-    <div className="border border-[#24242C] bg-[#101014]">
+    <div className="relative border border-[#24242C] bg-[#101014] shadow-[0_20px_60px_-24px_rgba(0,0,0,0.8)]">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#8B2CFF]/75 to-transparent"
+      />
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#24242C] bg-[#050505] px-4 py-3">
         <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Service architecture previews">
           {tabs.map((tab) => {
@@ -112,10 +116,10 @@ export function ServicesInteractivePreview() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveSlug(tab.slug)}
-                className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer ${
                   active
-                    ? "bg-[#8B2CFF] text-white"
-                    : "border border-[#24242C] bg-[#101014] text-[#A1A1AA] hover:text-white"
+                    ? "bg-[#8B2CFF] text-white shadow-[0_0_18px_-4px_rgba(139,44,255,0.6)]"
+                    : "border border-[#24242C] bg-[#101014] text-[#A1A1AA] hover:border-[#A1A1AA]/40 hover:text-white"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -124,19 +128,21 @@ export function ServicesInteractivePreview() {
             );
           })}
         </div>
-        <span className="font-mono-label text-[10px] uppercase tracking-wider text-[#71717A]">
-          {current.tag}
+        <span className="inline-flex items-center gap-1.5 font-mono-label text-[10px] uppercase tracking-wider text-[#71717A]">
+          <span className="h-1.5 w-1.5 bg-[#8B2CFF] animate-q-pulse" aria-hidden="true" />
+          <span>{current.tag}</span>
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 p-6 lg:grid-cols-12">
+      <div key={current.slug} className="animate-q-panel-swap grid grid-cols-1 gap-6 p-6 lg:grid-cols-12">
         <div className="space-y-3 lg:col-span-7">
           {current.lines.map((line, i) => (
             <div
               key={i}
-              className={`border p-4 ${
+              style={{ animationDelay: `${i * 75}ms` }}
+              className={`animate-q-enter-up border p-4 transition-colors duration-200 ${
                 line.highlight
-                  ? "border-[#8B2CFF]/50 bg-[#050505]"
+                  ? "border-[#8B2CFF]/55 bg-[#050505] shadow-[0_8px_24px_-16px_rgba(139,44,255,0.5)]"
                   : "border-[#24242C] bg-[#050505]/70"
               }`}
             >
@@ -153,8 +159,12 @@ export function ServicesInteractivePreview() {
         </div>
 
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-1">
-          {current.outputs.map((out) => (
-            <div key={out.label} className="border border-[#24242C] bg-[#050505] px-4 py-3">
+          {current.outputs.map((out, idx) => (
+            <div
+              key={out.label}
+              style={{ animationDelay: `${(idx + 1) * 60}ms` }}
+              className="animate-q-enter-up border border-[#24242C] bg-[#050505] px-4 py-3 transition-colors duration-200 hover:border-[#8B2CFF]/45"
+            >
               <div className="font-mono-label text-[10px] uppercase tracking-wider text-[#71717A]">
                 {out.label}
               </div>

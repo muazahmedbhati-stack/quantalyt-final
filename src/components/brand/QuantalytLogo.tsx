@@ -30,10 +30,12 @@ export function QuantalytLogo({
     return (
       <Image
         src="/brand/quantalyt-q.png"
-        alt="Quantalyt"
+        alt="Quantalyt monogram logo"
         width={dim.width}
         height={dim.height}
         priority={priority}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
         className={`${dim.cls} select-none object-contain ${className}`}
       />
     );
@@ -43,10 +45,12 @@ export function QuantalytLogo({
   return (
     <Image
       src="/brand/quantalyt-logo.png"
-      alt="Quantalyt"
+      alt="Quantalyt — AI Automation and Web Development Agency"
       width={dim.width}
       height={dim.height}
       priority={priority}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
       className={`${dim.cls} select-none object-contain ${className}`}
     />
   );

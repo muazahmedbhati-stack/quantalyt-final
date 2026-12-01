@@ -14,7 +14,7 @@ export interface NavItem {
 }
 
 export interface SocialChannel {
-  id: "linkedin" | "instagram" | "x";
+  id: "linkedin" | "github" | "instagram" | "x" | "clutch";
   label: string;
   href: string | null;
   placeholderNote: string;
@@ -24,9 +24,18 @@ const normalizeUrl = (value: string | undefined): string | null => {
   const trimmed = value?.trim();
   if (!trimmed) return null;
   if (trimmed.startsWith("https://") || trimmed.startsWith("http://")) {
-    return trimmed;
+    return trimmed.replace(/\/+$/, "");
   }
   return null;
+};
+
+const normalizeWhatsappUrl = (value: string | undefined): string | null => {
+  const digits = value?.replace(/[^\d]/g, "");
+  if (!digits || digits.length < 7) return null;
+  const text = encodeURIComponent(
+    "Hi Quantalyt, I'd like to discuss a custom AI automation or web development project."
+  );
+  return `https://wa.me/${digits}?text=${text}`;
 };
 
 export const siteConfig = {
@@ -34,10 +43,15 @@ export const siteConfig = {
   legalDisplayName: "Quantalyt",
   tagline: "Intelligence. Automation. Growth.",
   positioning:
-    "AI technology studio engineering voice agents, chatbots, lead systems, and custom AI software.",
+    "AI automation and custom web development agency serving businesses across Pakistan and global markets with Next.js engineering, AI voice agents, chatbots, and workflow automation.",
   url: normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://quantalyt.com",
-  availabilityText: "Available for select projects.",
+  availabilityText: "Available for select Pakistan & global projects.",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || null,
+  contactPhone: process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || null,
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || null,
+  whatsappUrl: normalizeWhatsappUrl(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER),
+  bookingUrl: normalizeUrl(process.env.NEXT_PUBLIC_BOOKING_URL),
+  gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim() || null,
   copyright: "© 2026 Quantalyt. All rights reserved.",
   legalPlaceholders: {
     legalEntity: "[Legal Entity Name — Owner Input Required]",
@@ -51,10 +65,11 @@ export const siteConfig = {
   },
   navItems: [
     { label: "Services", href: "/services" },
-    { label: "Work", href: "/work" },
+    { label: "Locations", href: "/locations" },
+    { label: "Case Studies", href: "/case-studies" },
+    { label: "Blog", href: "/blog" },
     { label: "AI Lab", href: "/ai-lab" },
     { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
   socialChannels: [
     {
@@ -62,6 +77,12 @@ export const siteConfig = {
       label: "LinkedIn",
       href: normalizeUrl(process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN),
       placeholderNote: "Set NEXT_PUBLIC_SOCIAL_LINKEDIN in environment configuration",
+    },
+    {
+      id: "github",
+      label: "GitHub",
+      href: normalizeUrl(process.env.NEXT_PUBLIC_SOCIAL_GITHUB),
+      placeholderNote: "Set NEXT_PUBLIC_SOCIAL_GITHUB in environment configuration",
     },
     {
       id: "instagram",
@@ -74,6 +95,12 @@ export const siteConfig = {
       label: "X",
       href: normalizeUrl(process.env.NEXT_PUBLIC_SOCIAL_X),
       placeholderNote: "Set NEXT_PUBLIC_SOCIAL_X in environment configuration",
+    },
+    {
+      id: "clutch",
+      label: "Clutch",
+      href: normalizeUrl(process.env.NEXT_PUBLIC_SOCIAL_CLUTCH),
+      placeholderNote: "Set NEXT_PUBLIC_SOCIAL_CLUTCH in environment configuration",
     },
   ] satisfies SocialChannel[],
 } as const;

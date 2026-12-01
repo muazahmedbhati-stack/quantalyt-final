@@ -49,8 +49,12 @@ export function CookieConsentBanner() {
           aria-label="Cookie consent"
           role="dialog"
           aria-live="polite"
-          className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-2xl border border-[#24242C] bg-[#101014]/95 p-5 shadow-2xl shadow-black/70 backdrop-blur-md sm:bottom-6 sm:left-auto sm:right-6 sm:p-6"
+          className="animate-q-banner-in fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-2xl border border-[#24242C] bg-[#101014]/95 p-5 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:bottom-6 sm:left-auto sm:right-6 sm:p-6"
         >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#8B2CFF]/70 to-transparent"
+          />
           <div className="flex items-start gap-3">
             <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-[#24242C] bg-[#050505] text-[#8B2CFF]">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
@@ -76,21 +80,21 @@ export function CookieConsentBanner() {
                 <button
                   type="button"
                   onClick={acceptAll}
-                  className="inline-flex h-9 items-center justify-center bg-[#8B2CFF] px-4 text-xs font-medium text-white transition-colors hover:bg-[#5B20FF] cursor-pointer"
+                  className="q-btn-primary inline-flex min-h-12 items-center justify-center bg-[#8B2CFF] px-4 text-xs font-medium text-white hover:bg-[#5B20FF] active:scale-[0.98] sm:min-h-10 cursor-pointer"
                 >
                   Accept All
                 </button>
                 <button
                   type="button"
                   onClick={rejectOptional}
-                  className="inline-flex h-9 items-center justify-center border border-[#24242C] bg-[#050505] px-4 text-xs font-medium text-white transition-colors hover:border-[#A1A1AA] cursor-pointer"
+                  className="q-btn-secondary inline-flex min-h-12 items-center justify-center border border-[#24242C] bg-[#050505] px-4 text-xs font-medium text-white hover:border-[#A1A1AA] sm:min-h-10 cursor-pointer"
                 >
                   Reject Optional
                 </button>
                 <button
                   type="button"
                   onClick={openPreferences}
-                  className="inline-flex h-9 items-center justify-center gap-1.5 border border-[#24242C] bg-transparent px-4 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-[#24242C] hover:text-white cursor-pointer"
+                  className="inline-flex min-h-12 items-center justify-center gap-1.5 border border-[#24242C] bg-transparent px-4 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-[#8B2CFF]/50 hover:text-white sm:min-h-10 cursor-pointer"
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
                   Customize Preferences
@@ -108,7 +112,11 @@ export function CookieConsentBanner() {
           aria-modal="true"
           aria-labelledby="cookie-preferences-title"
         >
-          <div className="w-full max-w-lg border border-[#24242C] bg-[#101014] p-6 shadow-2xl shadow-black/80">
+          <div className="animate-q-banner-in relative w-full max-w-lg border border-[#24242C] bg-[#101014] p-6 shadow-2xl shadow-black/80">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#8B2CFF]/70 to-transparent"
+            />
             <div className="flex items-start justify-between gap-4 border-b border-[#24242C] pb-4">
               <div>
                 <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#8B2CFF]">
@@ -176,13 +184,17 @@ export function CookieConsentBanner() {
                   role="switch"
                   aria-checked={analyticsEnabled}
                   onClick={() => setAnalyticsEnabled((prev) => !prev)}
-                  className={`mt-1 flex h-5 w-9 shrink-0 items-center border px-0.5 transition-colors cursor-pointer ${
+                  className={`relative mt-1 flex h-5 w-9 shrink-0 items-center border px-0.5 transition-colors duration-200 cursor-pointer ${
                     analyticsEnabled
-                      ? "justify-end border-[#8B2CFF] bg-[#8B2CFF]"
-                      : "justify-start border-[#24242C] bg-[#101014]"
+                      ? "border-[#8B2CFF] bg-[#8B2CFF]"
+                      : "border-[#24242C] bg-[#101014]"
                   }`}
                 >
-                  <span className="h-3.5 w-3.5 bg-white" />
+                  <span
+                    className={`h-3.5 w-3.5 bg-white transition-transform duration-200 ${
+                      analyticsEnabled ? "translate-x-4" : "translate-x-0"
+                    }`}
+                  />
                 </button>
               </div>
 
@@ -203,13 +215,17 @@ export function CookieConsentBanner() {
                   role="switch"
                   aria-checked={marketingEnabled}
                   onClick={() => setMarketingEnabled((prev) => !prev)}
-                  className={`mt-1 flex h-5 w-9 shrink-0 items-center border px-0.5 transition-colors cursor-pointer ${
+                  className={`relative mt-1 flex h-5 w-9 shrink-0 items-center border px-0.5 transition-colors duration-200 cursor-pointer ${
                     marketingEnabled
-                      ? "justify-end border-[#8B2CFF] bg-[#8B2CFF]"
-                      : "justify-start border-[#24242C] bg-[#101014]"
+                      ? "border-[#8B2CFF] bg-[#8B2CFF]"
+                      : "border-[#24242C] bg-[#101014]"
                   }`}
                 >
-                  <span className="h-3.5 w-3.5 bg-white" />
+                  <span
+                    className={`h-3.5 w-3.5 bg-white transition-transform duration-200 ${
+                      marketingEnabled ? "translate-x-4" : "translate-x-0"
+                    }`}
+                  />
                 </button>
               </div>
             </div>
@@ -219,14 +235,14 @@ export function CookieConsentBanner() {
                 <button
                   type="button"
                   onClick={rejectOptional}
-                  className="inline-flex h-9 items-center justify-center border border-[#24242C] bg-[#050505] px-4 text-xs font-medium text-white transition-colors hover:border-[#A1A1AA] cursor-pointer"
+                  className="q-btn-secondary inline-flex h-9 items-center justify-center border border-[#24242C] bg-[#050505] px-4 text-xs font-medium text-white hover:border-[#A1A1AA] cursor-pointer"
                 >
                   Reject Optional
                 </button>
                 <button
                   type="button"
                   onClick={acceptAll}
-                  className="inline-flex h-9 items-center justify-center border border-[#24242C] bg-[#050505] px-4 text-xs font-medium text-white transition-colors hover:border-[#A1A1AA] cursor-pointer"
+                  className="q-btn-secondary inline-flex h-9 items-center justify-center border border-[#24242C] bg-[#050505] px-4 text-xs font-medium text-white hover:border-[#A1A1AA] cursor-pointer"
                 >
                   Accept All
                 </button>
@@ -239,7 +255,7 @@ export function CookieConsentBanner() {
                     marketing: marketingEnabled,
                   })
                 }
-                className="inline-flex h-9 items-center justify-center bg-[#8B2CFF] px-5 text-xs font-medium text-white transition-colors hover:bg-[#5B20FF] cursor-pointer"
+                className="q-btn-primary inline-flex h-9 items-center justify-center bg-[#8B2CFF] px-5 text-xs font-medium text-white hover:bg-[#5B20FF] cursor-pointer"
               >
                 Save Preferences
               </button>

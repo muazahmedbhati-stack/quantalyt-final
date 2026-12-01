@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  trailingSlash: false,
+  devIndicators: false,
   images: {
     formats: ["image/avif", "image/webp"],
   },
