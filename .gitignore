@@ -26,6 +26,7 @@ yarn-error.log*
 # Local environment files
 .env
 .env*.local
+.quantalyt-admin.json
 
 # Vercel
 .vercel
