@@ -35,6 +35,14 @@ export const metadata: Metadata = {
   description:
     "Quantalyt builds custom Next.js websites, AI voice agents, chatbots, and workflow automation for ambitious companies across Pakistan and global markets.",
   applicationName: "Quantalyt",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
+      { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+  },
   verification: siteConfig.gscVerification
     ? { google: siteConfig.gscVerification }
     : undefined,

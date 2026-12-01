@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Quantalyt — AI Automation Agency & Technology Studio",
+    name: "Quantalyt — AI Automation & Web Development Agency",
     short_name: "Quantalyt",
     description:
-      "Voice agents, intelligent chatbots, lead generation systems, and custom AI tools.",
+      "Custom Next.js websites, AI voice agents, grounded chatbots, and workflow automation for Pakistan and global teams.",
     start_url: "/",
     display: "standalone",
     background_color: "#050505",
@@ -15,6 +15,13 @@ export default function manifest(): MetadataRoute.Manifest {
         src: "/brand/icon-192.png",
         sizes: "192x192",
         type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/brand/icon-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any",
       },
     ],
   };
