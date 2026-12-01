@@ -32,9 +32,10 @@ export function HeroSection() {
 
             <h1
               style={{ animationDelay: "110ms" }}
-              className="animate-q-enter-up mt-6 text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-5xl lg:text-[56px]"
+              className="animate-q-enter-up mt-6 text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-5xl lg:text-[54px]"
             >
-              Make <span className="q-gradient-text">Intelligence</span> Work For Your Business.
+              AI Automation &amp;{" "}
+              <span className="q-gradient-text">Web Development</span> Agency For Growth.
             </h1>
 
             <p

@@ -42,6 +42,7 @@ export const metadata: Metadata = {
       { url: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
     shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
   verification: siteConfig.gscVerification
     ? { google: siteConfig.gscVerification }
