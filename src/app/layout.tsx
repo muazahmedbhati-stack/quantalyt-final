@@ -9,6 +9,7 @@ import { CookieConsentBanner } from "@/components/privacy/CookieConsentBanner";
 import { AnalyticsGate } from "@/components/privacy/AnalyticsGate";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { WhatsAppFloatButton } from "@/components/ui/WhatsAppFloatButton";
 
 const plusJakarta = localFont({
   src: "./fonts/plus-jakarta-sans-latin.woff2",
@@ -96,6 +97,7 @@ export default function RootLayout({
             <main className="flex-1">{children}</main>
             <SiteFooter />
           </div>
+          <WhatsAppFloatButton />
           <CookieConsentBanner />
         </ConsentProvider>
       </body>

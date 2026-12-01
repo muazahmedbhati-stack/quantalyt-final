@@ -110,13 +110,13 @@ export default async function ContactPage({
                     href={siteConfig.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="q-btn-secondary inline-flex min-h-12 items-center justify-between border border-[#24242C] bg-[#101014] px-5 text-sm font-medium text-white hover:border-[#8B2CFF]"
+                    className="q-btn-secondary inline-flex min-h-12 items-center justify-between border border-[#25D366]/55 bg-[#101014] px-5 text-sm font-medium text-white transition-colors hover:border-[#25D366]"
                   >
                     <span className="inline-flex items-center gap-2.5">
-                      <MessageCircle className="h-4 w-4 text-[#8B2CFF]" aria-hidden="true" />
-                      <span>Chat Directly on WhatsApp</span>
+                      <MessageCircle className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
+                      <span>WhatsApp Me · {siteConfig.whatsappNumber}</span>
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-[#8B2CFF]" aria-hidden="true" />
+                    <ArrowUpRight className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
                   </a>
                 ) : (
                   <div className="border border-[#24242C] bg-[#101014] p-4">
@@ -151,15 +151,17 @@ export default async function ContactPage({
                 </div>
                 <div className="py-4">
                   <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[#A1A1AA]">
-                    Direct Email &amp; Phone
+                    Direct WhatsApp &amp; Email
                   </p>
-                  <p className="mt-1.5 text-sm text-[#A1A1AA]">
-                    {siteConfig.contactEmail ??
-                      "Configurable via NEXT_PUBLIC_CONTACT_EMAIL in environment settings."}
-                  </p>
-                  {siteConfig.contactPhone && (
-                    <p className="mt-1 text-sm text-white">{siteConfig.contactPhone}</p>
+                  {siteConfig.whatsappNumber && (
+                    <p className="mt-1.5 text-sm text-white">
+                      WhatsApp: {siteConfig.whatsappNumber} ({siteConfig.whatsappLocalNumber})
+                    </p>
                   )}
+                  <p className="mt-1 text-sm text-[#A1A1AA]">
+                    {siteConfig.contactEmail ??
+                      "Email configurable via NEXT_PUBLIC_CONTACT_EMAIL in environment settings."}
+                  </p>
                 </div>
                 <div className="py-4">
                   <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[#A1A1AA]">

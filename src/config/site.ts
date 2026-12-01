@@ -29,13 +29,32 @@ const normalizeUrl = (value: string | undefined): string | null => {
   return null;
 };
 
+const DEFAULT_WHATSAPP_NUMBER = "+92 339 7444694";
+
 const normalizeWhatsappUrl = (value: string | undefined): string | null => {
-  const digits = value?.replace(/[^\d]/g, "");
+  let digits = value?.replace(/[^\d]/g, "");
   if (!digits || digits.length < 7) return null;
+  if (digits.startsWith("0") && digits.length === 11) {
+    digits = `92${digits.slice(1)}`;
+  }
   const text = encodeURIComponent(
     "Hi Quantalyt, I'd like to discuss a custom AI automation or web development project."
   );
   return `https://wa.me/${digits}?text=${text}`;
+};
+
+const resolvedWhatsappNumber =
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || DEFAULT_WHATSAPP_NUMBER;
+
+const formatWhatsappLocal = (value: string): string => {
+  const digits = value.replace(/[^\d]/g, "");
+  if (digits.startsWith("92") && digits.length === 12) {
+    return `0${digits.slice(2, 5)}-${digits.slice(5)}`;
+  }
+  if (digits.startsWith("0") && digits.length === 11) {
+    return `${digits.slice(0, 4)}-${digits.slice(4)}`;
+  }
+  return value;
 };
 
 export const siteConfig = {
@@ -47,9 +66,10 @@ export const siteConfig = {
   url: normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://quantalyt.com",
   availabilityText: "Available for select Pakistan & global projects.",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || null,
-  contactPhone: process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || null,
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || null,
-  whatsappUrl: normalizeWhatsappUrl(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER),
+  contactPhone: process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || resolvedWhatsappNumber,
+  whatsappNumber: resolvedWhatsappNumber,
+  whatsappLocalNumber: formatWhatsappLocal(resolvedWhatsappNumber),
+  whatsappUrl: normalizeWhatsappUrl(resolvedWhatsappNumber),
   bookingUrl: normalizeUrl(process.env.NEXT_PUBLIC_BOOKING_URL),
   gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim() || null,
   copyright: "© 2026 Quantalyt. All rights reserved.",

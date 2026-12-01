@@ -48,5 +48,6 @@ Quantalyt engineers production Next.js and React web platforms, low-latency AI v
 ## Contact & Timezone
 - Website: https://quantalyt.com
 - Inquiry & Booking Page: https://quantalyt.com/contact
+- Business WhatsApp: +92 339 7444694 (0339-7444694) — https://wa.me/923397444694
 - Primary Timezone: Pakistan Standard Time (PKT, UTC+5), overlapping live with UAE, UK, and European markets plus scheduled US and Australia sync windows.
 - Languages: English and Urdu.

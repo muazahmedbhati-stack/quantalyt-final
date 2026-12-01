@@ -229,10 +229,26 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <h2 className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[#A1A1AA]">
-                Social Profiles
+              <h2 className="font-mono-label text-xs uppercase tracking-[0.14em] text-[#A1A1AA]">
+                Direct &amp; Social
               </h2>
               <ul className="mt-3 space-y-1">
+                {siteConfig.whatsappUrl && (
+                  <li>
+                    <a
+                      href={siteConfig.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex min-h-8 items-center gap-1.5 text-[13px] font-medium text-white transition-colors hover:text-[#25D366]"
+                    >
+                      <span>WhatsApp Me ({siteConfig.whatsappLocalNumber})</span>
+                      <ArrowUpRight
+                        className="h-3 w-3 text-[#25D366] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </li>
+                )}
                 {siteConfig.socialChannels.map((channel) => (
                   <li key={channel.id}>
                     <SocialChannelItem channel={channel} />
