@@ -3,7 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, FlaskConical } from "lucide-react";
 import { buildPageMetadata } from "@/lib/metadata";
-import { buildBreadcrumbNode, buildGraphDocument, buildWebPageNode } from "@/lib/schema";
+import {
+  buildBreadcrumbNode,
+  buildGraphDocument,
+  buildSoftwareAppNode,
+  buildWebPageNode,
+} from "@/lib/schema";
 import { aiLabTools, getLabToolBySlug } from "@/data/ai-lab";
 import { JsonLdGraph } from "@/components/seo/JsonLdGraph";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -35,6 +40,7 @@ export async function generateMetadata({
     title: `${tool.name} — AI Lab | Quantalyt`,
     description: tool.shortDescription,
     path: `/ai-lab/${tool.slug}`,
+    keywords: [tool.category, ...tool.tags, "Quantalyt AI Lab"],
   });
 }
 
@@ -63,6 +69,7 @@ export default async function LabToolDetailPage({
       name: `${tool.name} — AI Lab | Quantalyt`,
       description: tool.shortDescription,
     }),
+    buildSoftwareAppNode(tool),
     buildBreadcrumbNode(breadcrumbs),
   ]);
 

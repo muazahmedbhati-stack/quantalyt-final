@@ -10,7 +10,12 @@ import {
   buildServiceNode,
   buildWebPageNode,
 } from "@/lib/schema";
-import { getCityBySlug, pakistanCities } from "@/data/locations";
+import {
+  allCityLocations,
+  getCityBySlug,
+  internationalCities,
+  pakistanCities,
+} from "@/data/locations";
 import { JsonLdGraph } from "@/components/seo/JsonLdGraph";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { AnswerSummaryBox } from "@/components/seo/AnswerSummaryBox";
@@ -21,7 +26,7 @@ import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return pakistanCities.map((city) => ({ city: city.slug }));
+  return allCityLocations.map((city) => ({ city: city.slug }));
 }
 
 export async function generateMetadata({
@@ -45,6 +50,16 @@ export async function generateMetadata({
     title: city.metaTitle,
     description: city.metaDescription,
     path: `/locations/${city.slug}`,
+    keywords: [
+      `top web developer in ${city.city}`,
+      `best web development agency ${city.city}`,
+      `web developers in ${city.city}`,
+      `custom website development ${city.city}`,
+      `Next.js developers ${city.city}`,
+      `AI automation agency ${city.city}`,
+      `AI chatbot development ${city.city}`,
+      ...city.localIndustries,
+    ],
   });
 }
 
@@ -60,15 +75,35 @@ export default async function CityLocationPage({
     notFound();
   }
 
+  const isGlobalHub = city.hubGroup === "global";
   const pagePath = `/locations/${city.slug}`;
-  const breadcrumbs = [
-    { name: "Home", path: "/" },
-    { name: "Locations", path: "/locations" },
-    { name: "Pakistan", path: "/locations/pakistan" },
-    { name: city.city, path: pagePath },
-  ];
+  const breadcrumbs = isGlobalHub
+    ? [
+        { name: "Home", path: "/" },
+        { name: "Locations", path: "/locations" },
+        { name: city.city, path: pagePath },
+      ]
+    : [
+        { name: "Home", path: "/" },
+        { name: "Locations", path: "/locations" },
+        { name: "Pakistan", path: "/locations/pakistan" },
+        { name: city.city, path: pagePath },
+      ];
 
-  const otherCities = pakistanCities.filter((item) => item.slug !== city.slug).slice(0, 4);
+  const siblingPool = isGlobalHub ? internationalCities : pakistanCities;
+  const otherCities = siblingPool.filter((item) => item.slug !== city.slug).slice(0, 5);
+
+  const areaServedOverride = isGlobalHub
+    ? [
+        { "@type": "City", name: city.city },
+        { "@type": "Place", name: city.region },
+        { "@type": "Place", name: "Worldwide" },
+      ]
+    : [
+        { "@type": "City", name: city.city },
+        { "@type": "Country", name: "Pakistan" },
+        { "@type": "Place", name: "Worldwide" },
+      ];
 
   const schemaGraph = buildGraphDocument([
     buildWebPageNode({
@@ -78,14 +113,10 @@ export default async function CityLocationPage({
     }),
     buildServiceNode({
       path: pagePath,
-      name: `AI Automation & Web Development in ${city.city}`,
-      serviceType: "AI Automation Agency & Custom Web Development",
+      name: `AI Automation & Top Web Development in ${city.city}`,
+      serviceType: "Top Web Development Agency & AI Automation Studio",
       description: city.answerSummary,
-      areaServedOverride: [
-        { "@type": "City", name: city.city },
-        { "@type": "Country", name: "Pakistan" },
-        { "@type": "Place", name: "Worldwide" },
-      ],
+      areaServedOverride,
     }),
     buildBreadcrumbNode(breadcrumbs),
     buildFaqNode(city.faqs),
@@ -126,25 +157,22 @@ export default async function CityLocationPage({
               href="/contact"
               className="q-btn-primary group inline-flex min-h-12 items-center justify-center gap-2 bg-[#8B2CFF] px-6 text-sm font-medium text-white hover:bg-[#5B20FF]"
             >
-              <span>Start a {city.city} Project</span>
+              <span>Scope a {city.city} Project</span>
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                 aria-hidden="true"
               />
             </Link>
             <Link
-              href="/services/web-development-agency"
+              href="/services"
               className="q-btn-secondary inline-flex min-h-12 items-center justify-center border border-[#24242C] bg-[#101014] px-6 text-sm font-medium text-white hover:border-[#A1A1AA]"
             >
-              Explore Custom Web Engineering
+              Explore Capabilities
             </Link>
           </div>
 
           <div style={{ animationDelay: "230ms" }} className="animate-q-enter-up mt-10">
-            <AnswerSummaryBox
-              label={`Direct Summary · Quantalyt in ${city.city}`}
-              summary={city.answerSummary}
-            />
+            <AnswerSummaryBox summary={city.answerSummary} />
           </div>
         </div>
       </section>
@@ -271,14 +299,14 @@ export default async function CityLocationPage({
 
           <div className="border-t border-[#24242C] pt-12">
             <h2 className="font-mono-label text-[11px] uppercase tracking-[0.18em] text-[#8B2CFF]">
-              Other Pakistan Locations
+              {isGlobalHub ? "Other Global City Hubs" : "Other Pakistan Locations"}
             </h2>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
-                href="/locations/pakistan"
+                href={isGlobalHub ? "/locations" : "/locations/pakistan"}
                 className="inline-flex min-h-12 items-center border border-[#8B2CFF]/50 bg-[#101014] px-4 text-xs font-medium text-white transition-colors hover:border-[#8B2CFF]"
               >
-                All Pakistan Service Hubs
+                {isGlobalHub ? "All Regional & Global Hubs" : "All Pakistan Service Hubs"}
               </Link>
               {otherCities.map((other) => (
                 <Link
@@ -286,7 +314,7 @@ export default async function CityLocationPage({
                   href={`/locations/${other.slug}`}
                   className="inline-flex min-h-12 items-center border border-[#24242C] bg-[#101014] px-4 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-[#8B2CFF] hover:text-white"
                 >
-                  AI &amp; Web Agency in {other.city}
+                  Web &amp; AI Agency in {other.city}
                 </Link>
               ))}
             </div>

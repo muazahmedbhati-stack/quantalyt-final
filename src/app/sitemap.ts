@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { serviceHubs } from "@/data/service-hubs";
-import { pakistanCities } from "@/data/locations";
+import { allCityLocations } from "@/data/locations";
 import { projectsData } from "@/data/projects";
 import { aiLabTools } from "@/data/ai-lab";
 import { blogArticles } from "@/data/blog";
@@ -13,8 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const corePages = [
     { path: "", priority: 1.0, changeFrequency: "weekly" as const },
     { path: "/services", priority: 0.9, changeFrequency: "weekly" as const },
-    { path: "/locations", priority: 0.85, changeFrequency: "weekly" as const },
-    { path: "/locations/pakistan", priority: 0.85, changeFrequency: "weekly" as const },
+    { path: "/locations", priority: 0.9, changeFrequency: "weekly" as const },
+    { path: "/locations/pakistan", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/case-studies", priority: 0.85, changeFrequency: "weekly" as const },
     { path: "/blog", priority: 0.85, changeFrequency: "weekly" as const },
     { path: "/work", priority: 0.8, changeFrequency: "weekly" as const },
@@ -38,11 +38,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  const cityRoutes = pakistanCities.map((city) => ({
+  const cityRoutes = allCityLocations.map((city) => ({
     url: `${baseUrl}/locations/${city.slug}`,
     lastModified: now,
     changeFrequency: "weekly" as const,
-    priority: 0.8,
+    priority: 0.85,
   }));
 
   const caseStudyRoutes = projectsData.map((project) => ({

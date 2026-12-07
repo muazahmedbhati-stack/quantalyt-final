@@ -16,6 +16,12 @@ export const metadata = buildPageMetadata({
   title: ABOUT_TITLE,
   description: ABOUT_DESCRIPTION,
   path: "/about",
+  keywords: [
+    "about Quantalyt",
+    "top web development studio",
+    "AI engineering agency Pakistan",
+    "full-stack Next.js studio",
+  ],
 });
 
 const studioPillars = [

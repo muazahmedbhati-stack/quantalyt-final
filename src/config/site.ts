@@ -29,6 +29,19 @@ const normalizeUrl = (value: string | undefined): string | null => {
   return null;
 };
 
+function resolveSiteUrl(): string {
+  const explicit = normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL);
+  if (explicit) return explicit;
+
+  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProd) return `https://${vercelProd.replace(/\/+$/, "")}`;
+
+  const vercelPreview = process.env.VERCEL_URL?.trim();
+  if (vercelPreview) return `https://${vercelPreview.replace(/\/+$/, "")}`;
+
+  return "https://quantalyt.com";
+}
+
 const DEFAULT_WHATSAPP_NUMBER = "+92 339 7444694";
 
 const normalizeWhatsappUrl = (value: string | undefined): string | null => {
@@ -63,7 +76,8 @@ export const siteConfig = {
   tagline: "Intelligence. Automation. Growth.",
   positioning:
     "AI automation and custom web development agency serving businesses across Pakistan and global markets with Next.js engineering, AI voice agents, chatbots, and workflow automation.",
-  url: normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://quantalyt.com",
+  url: resolveSiteUrl(),
+  ogImagePath: "/brand/quantalyt-og-v2.png",
   availabilityText: "Available for select Pakistan & global projects.",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || null,
   contactPhone: process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || resolvedWhatsappNumber,
@@ -73,6 +87,28 @@ export const siteConfig = {
   bookingUrl: normalizeUrl(process.env.NEXT_PUBLIC_BOOKING_URL),
   gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim() || null,
   copyright: "© 2026 Quantalyt. All rights reserved.",
+  seo: {
+    defaultTitle: "Top Web Development & AI Automation Agency | Quantalyt",
+    defaultDescription:
+      "Quantalyt is a premier web development and AI automation agency engineering custom Next.js websites, SaaS platforms, AI voice agents, chatbots, and lead systems across Pakistan and global markets.",
+    globalKeywords: [
+      "Quantalyt",
+      "top web development agency",
+      "best web developers",
+      "custom web development",
+      "Next.js development agency",
+      "React and TypeScript developers",
+      "full-stack web engineering",
+      "AI automation agency",
+      "AI voice agents",
+      "AI chatbots",
+      "AI lead generation systems",
+      "SaaS MVP development",
+      "headless ecommerce development",
+      "technical SEO web agency",
+      "web development agency Pakistan",
+    ],
+  },
   legalPlaceholders: {
     legalEntity: "[Legal Entity Name — Owner Input Required]",
     registeredAddress: "[Registered Business Address — Owner Input Required]",

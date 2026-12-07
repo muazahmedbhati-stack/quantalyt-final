@@ -22,6 +22,12 @@ export const metadata = buildPageMetadata({
   title: BLOG_TITLE,
   description: BLOG_DESCRIPTION,
   path: "/blog",
+  keywords: [
+    "custom web development cost Pakistan",
+    "Next.js vs WordPress agency",
+    "AI automation implementation guide",
+    "AI voice agents vs chatbots",
+  ],
 });
 
 export default function BlogIndexPage() {

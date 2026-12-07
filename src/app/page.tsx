@@ -9,14 +9,23 @@ import { AiLabPreviewSection } from "@/components/home/AiLabPreviewSection";
 import { HomeSeoSections } from "@/components/home/HomeSeoSections";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 
-const HOME_TITLE = "AI Automation & Web Development Agency | Quantalyt";
+const HOME_TITLE = "Top Web Development & AI Automation Agency | Quantalyt";
 const HOME_DESCRIPTION =
-  "Quantalyt builds custom Next.js websites, AI voice agents, grounded chatbots, and workflow automation for businesses across Pakistan and global markets.";
+  "Quantalyt engineers high-performance Next.js websites, custom web applications, AI voice agents, grounded chatbots, and workflow automation for Pakistan and global markets.";
 
 export const metadata = buildPageMetadata({
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
   path: "/",
+  keywords: [
+    "top web development agency",
+    "best web developers",
+    "custom Next.js web development",
+    "AI automation agency",
+    "AI voice agents and chatbots",
+    "web development agency Pakistan Dubai London New York",
+    "full-stack React TypeScript studio",
+  ],
 });
 
 export default function HomePage() {

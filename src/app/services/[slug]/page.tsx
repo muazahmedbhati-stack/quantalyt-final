@@ -46,6 +46,7 @@ export async function generateMetadata({
     title: hub.metaTitle,
     description: hub.metaDescription,
     path: `/services/${hub.slug}`,
+    keywords: [...hub.targetKeywords, hub.serviceType, hub.navLabel],
   });
 }
 

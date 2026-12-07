@@ -6,8 +6,14 @@ import { ArrowUpRight, Search, Sparkles, X } from "lucide-react";
 import { labCategories, type AiLabTool, type LabCategory } from "@/data/ai-lab";
 import { SpotlightSurface } from "@/components/ui/SpotlightSurface";
 
-export function AiLabDirectoryClient({ tools }: { tools: AiLabTool[] }) {
-  const [query, setQuery] = useState("");
+export function AiLabDirectoryClient({
+  tools,
+  initialQuery = "",
+}: {
+  tools: AiLabTool[];
+  initialQuery?: string;
+}) {
+  const [query, setQuery] = useState(initialQuery);
   const [selectedCategory, setSelectedCategory] = useState<"All" | LabCategory>("All");
 
   const sortedByDate = useMemo(

@@ -14,6 +14,12 @@ export const metadata = buildPageMetadata({
   title: CONTACT_TITLE,
   description: CONTACT_DESCRIPTION,
   path: "/contact",
+  keywords: [
+    "hire top web developer",
+    "hire AI automation agency",
+    "Next.js agency contact Pakistan",
+    "WhatsApp web development inquiry",
+  ],
 });
 
 export default async function ContactPage({

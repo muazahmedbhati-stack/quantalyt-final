@@ -85,6 +85,7 @@ export async function generateMetadata({
     title: `${project.name} | Quantalyt`,
     description: project.shortDescription,
     path: `/case-studies/${project.slug}`,
+    keywords: [project.industry, project.solutionType, ...project.technicalStack],
     ogType: "article",
   });
 }

@@ -16,14 +16,23 @@ import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 import { Reveal } from "@/components/ui/Reveal";
 import { SpotlightSurface } from "@/components/ui/SpotlightSurface";
 
-const SERVICES_TITLE = "AI Automation & Web Development Services | Quantalyt";
+const SERVICES_TITLE = "Top Web Development & AI Automation Services | Quantalyt";
 const SERVICES_DESCRIPTION =
-  "Explore Quantalyt services: AI voice agents, grounded chatbots, lead automation, custom Next.js web builds, and SaaS MVPs for Pakistan and global teams.";
+  "Explore Quantalyt services: custom Next.js web development, AI voice agents, grounded chatbots, lead automation, headless e-commerce, and SaaS MVPs globally.";
 
 export const metadata = buildPageMetadata({
   title: SERVICES_TITLE,
   description: SERVICES_DESCRIPTION,
   path: "/services",
+  keywords: [
+    "custom web development services",
+    "Next.js web development agency",
+    "AI voice agent development",
+    "grounded RAG chatbot development",
+    "CRM lead generation automation",
+    "SaaS MVP development",
+    "headless ecommerce development",
+  ],
 });
 
 const iconMap: Record<ServiceSlug, typeof PhoneCall> = {

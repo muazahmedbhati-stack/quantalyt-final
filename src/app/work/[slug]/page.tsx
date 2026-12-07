@@ -3,7 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { buildPageMetadata } from "@/lib/metadata";
-import { buildBreadcrumbNode, buildGraphDocument, buildWebPageNode } from "@/lib/schema";
+import {
+  buildBreadcrumbNode,
+  buildCreativeWorkNode,
+  buildGraphDocument,
+  buildWebPageNode,
+} from "@/lib/schema";
 import { getProjectBySlug, projectsData } from "@/data/projects";
 import { JsonLdGraph } from "@/components/seo/JsonLdGraph";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -36,6 +41,7 @@ export async function generateMetadata({
     title: `${project.name} | Quantalyt`,
     description: project.shortDescription,
     path: `/work/${project.slug}`,
+    keywords: [project.industry, project.solutionType, ...project.technicalStack],
   });
 }
 
@@ -64,6 +70,7 @@ export default async function ProjectDetailPage({
       name: `${project.name} | Quantalyt`,
       description: project.shortDescription,
     }),
+    buildCreativeWorkNode(project),
     buildBreadcrumbNode(breadcrumbs),
   ]);
 

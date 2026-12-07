@@ -5,7 +5,7 @@ export const homeGeoSummary = {
   eyebrow: "AI & Web Engineering · Pakistan & Global",
   heading: "Built for Measurable Outcomes Across Pakistan & Worldwide.",
   summary:
-    "Quantalyt is an AI automation and custom web development agency serving businesses across Pakistan (Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Sialkot, Gujrat, Multan, Peshawar) and international clients in the US, UK, UAE, Europe, and Australia. We engineer Next.js websites, AI voice agents, grounded chatbots, and bespoke workflow automation.",
+    "Quantalyt is an AI automation and custom web development agency serving businesses across Pakistan (Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Sialkot, Gujrat, Gujranwala, Multan, Peshawar, Hyderabad, Quetta, Bahawalpur) and global hubs including Dubai, London, New York, Toronto, Riyadh, and Singapore. We engineer Next.js websites, AI voice agents, grounded chatbots, and bespoke workflow automation.",
 };
 
 export const homeComparisonRows: ComparisonRow[] = [
@@ -48,9 +48,9 @@ export const homeFaqs: FaqItem[] = [
       "Quantalyt combines modern Next.js and TypeScript software engineering with dependable AI systems design. Instead of delivering slow template websites or brittle no-code zaps, we ship fast server-rendered platforms, validated API workflows, and city-aware B2B automation backed by full source ownership.",
   },
   {
-    question: "Which cities in Pakistan does Quantalyt serve?",
+    question: "Which cities does Quantalyt serve?",
     answer:
-      "Quantalyt works with businesses across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Sialkot, Gujrat, Multan, and Peshawar—tailoring web platforms and AI automation to local sectors including SaaS, fintech, e-commerce, healthcare, textiles, surgical and sports exports, industrial manufacturing, and agribusiness.",
+      "Quantalyt serves businesses across 13 Pakistani cities—Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Sialkot, Gujrat, Gujranwala, Multan, Peshawar, Hyderabad, Quetta, and Bahawalpur—alongside international commercial hubs in Dubai, London, New York, Toronto, Riyadh, and Singapore.",
   },
   {
     question: "How much does custom AI automation and web development cost?",

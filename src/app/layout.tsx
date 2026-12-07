@@ -30,12 +30,15 @@ const jetbrainsMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "AI Automation & Web Development Agency | Quantalyt",
+    default: siteConfig.seo.defaultTitle,
     template: "%s | Quantalyt",
   },
-  description:
-    "Quantalyt builds custom Next.js websites, AI voice agents, chatbots, and workflow automation for ambitious companies across Pakistan and global markets.",
+  description: siteConfig.seo.defaultDescription,
+  keywords: [...siteConfig.seo.globalKeywords],
   applicationName: "Quantalyt",
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
   icons: {
     icon: [
       { url: "/brand/quantalyt-icon-192.png", sizes: "192x192", type: "image/png" },
@@ -49,28 +52,38 @@ export const metadata: Metadata = {
     ? { google: siteConfig.gscVerification }
     : undefined,
   openGraph: {
-    title: "AI Automation & Web Development Agency | Quantalyt",
-    description:
-      "Custom Next.js web engineering, AI voice agents, chatbots, and workflow automation for Pakistan and global businesses.",
+    title: siteConfig.seo.defaultTitle,
+    description: siteConfig.seo.defaultDescription,
     url: siteConfig.url,
     siteName: "Quantalyt",
     type: "website",
     locale: "en_US",
     images: [
       {
-        url: `${siteConfig.url}/brand/quantalyt-og.png`,
+        url: `${siteConfig.url}${siteConfig.ogImagePath}`,
         width: 1200,
         height: 630,
-        alt: "Quantalyt — AI Automation & Web Development Agency",
+        type: "image/png",
+        alt: "Quantalyt — Web Development & AI Automation Agency",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Automation & Web Development Agency | Quantalyt",
-    description:
-      "Custom Next.js web engineering, AI voice agents, chatbots, and workflow automation for Pakistan and global businesses.",
-    images: [`${siteConfig.url}/brand/quantalyt-og.png`],
+    title: siteConfig.seo.defaultTitle,
+    description: siteConfig.seo.defaultDescription,
+    images: [`${siteConfig.url}${siteConfig.ogImagePath}`],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 

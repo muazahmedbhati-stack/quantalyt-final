@@ -21,6 +21,14 @@ export const metadata = buildPageMetadata({
   title: pakistanHubData.metaTitle,
   description: pakistanHubData.metaDescription,
   path: "/locations/pakistan",
+  keywords: [
+    "top web development agency Pakistan",
+    "best web developers in Pakistan",
+    "AI automation agency Pakistan",
+    "Next.js agency Lahore Karachi Islamabad",
+    "custom website development Pakistan",
+    "Sialkot Gujranwala Faisalabad export websites",
+  ],
 });
 
 export default function PakistanLocationsPage() {
@@ -113,7 +121,7 @@ export default function PakistanLocationsPage() {
               City Service Hubs
             </p>
             <h2 className="mt-2.5 text-2xl font-semibold tracking-[-0.025em] text-white sm:text-3xl">
-              Tailored AI &amp; Web Engineering Across 9 Pakistani Cities
+              Tailored AI &amp; Web Engineering Across {pakistanCities.length} Pakistani Cities
             </h2>
             <div className="mt-4 space-y-4 text-base leading-relaxed text-[#A1A1AA]">
               {pakistanHubData.nationalOverview.map((paragraph, idx) => (

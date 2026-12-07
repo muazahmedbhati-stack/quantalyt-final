@@ -1,4 +1,6 @@
 import { siteConfig } from "@/config/site";
+import type { ProjectItem } from "@/data/projects";
+import type { AiLabTool } from "@/data/ai-lab";
 
 export const ORG_ID = `${siteConfig.url}/#organization`;
 export const WEBSITE_ID = `${siteConfig.url}/#website`;
@@ -22,11 +24,25 @@ const AREA_SERVED_PLACES = [
   { "@type": "City", name: "Faisalabad" },
   { "@type": "City", name: "Sialkot" },
   { "@type": "City", name: "Gujrat" },
+  { "@type": "City", name: "Gujranwala" },
   { "@type": "City", name: "Multan" },
   { "@type": "City", name: "Peshawar" },
+  { "@type": "City", name: "Hyderabad" },
+  { "@type": "City", name: "Quetta" },
+  { "@type": "City", name: "Bahawalpur" },
+  { "@type": "City", name: "Dubai" },
+  { "@type": "City", name: "London" },
+  { "@type": "City", name: "New York" },
+  { "@type": "City", name: "Toronto" },
+  { "@type": "City", name: "Riyadh" },
+  { "@type": "City", name: "Singapore" },
   { "@type": "Country", name: "United States" },
   { "@type": "Country", name: "United Kingdom" },
   { "@type": "Country", name: "United Arab Emirates" },
+  { "@type": "Country", name: "Canada" },
+  { "@type": "Country", name: "Saudi Arabia" },
+  { "@type": "Country", name: "Singapore" },
+  { "@type": "Country", name: "Australia" },
   { "@type": "Place", name: "Worldwide" },
 ] as const;
 
@@ -49,6 +65,8 @@ export function buildRootEntityGraph() {
     contactPoint.telephone = siteConfig.contactPhone;
   }
 
+  const ogUrl = `${siteConfig.url}${siteConfig.ogImagePath}`;
+
   const organizationNode: Record<string, unknown> = {
     "@type": ["Organization", "ProfessionalService"],
     "@id": ORG_ID,
@@ -63,23 +81,72 @@ export function buildRootEntityGraph() {
     },
     image: {
       "@type": "ImageObject",
-      url: `${siteConfig.url}/brand/quantalyt-og.png`,
+      url: ogUrl,
       width: 1200,
       height: 630,
     },
     knowsAbout: [
-      "Artificial Intelligence",
-      "AI Automation",
       "Web Development",
       "Custom Web Applications",
+      "Next.js Development",
+      "React and TypeScript Engineering",
+      "Technical SEO Architecture",
+      "Core Web Vitals Optimization",
+      "Artificial Intelligence",
+      "AI Automation",
       "AI Chatbots",
       "AI Voice Agents",
-      "UI/UX Design",
-      "Next.js Development",
       "SaaS MVP Development",
+      "Headless E-Commerce Development",
       "Workflow Automation",
     ],
     areaServed: AREA_SERVED_PLACES,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Web Development & AI Automation Services",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Custom Next.js Web Development",
+            url: `${siteConfig.url}/services/web-development-agency`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "AI Automation & CRM Workflows",
+            url: `${siteConfig.url}/services/ai-automation-agency`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "AI Voice Agents & RAG Chatbots",
+            url: `${siteConfig.url}/services/ai-chatbots-voice-agents`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "SaaS MVP & Internal AI Tools",
+            url: `${siteConfig.url}/services/saas-mvp-development`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Headless E-Commerce Development",
+            url: `${siteConfig.url}/services/ecommerce-development`,
+          },
+        },
+      ],
+    },
     contactPoint,
   };
 
@@ -92,10 +159,22 @@ export function buildRootEntityGraph() {
     "@id": WEBSITE_ID,
     url: siteConfig.url,
     name: siteConfig.name,
-    alternateName: ["Quantalyt.com", "Quantalyt AI & Web Agency"],
+    alternateName: [
+      "Quantalyt.com",
+      "Quantalyt AI & Web Agency",
+      "Quantalyt Web Development Studio",
+    ],
     description: siteConfig.positioning,
     publisher: { "@id": ORG_ID },
     inLanguage: "en",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${siteConfig.url}/ai-lab?q={search_term_string}`,
+      },
+      "query-input": "required name=search_term_string",
+    },
   };
 
   return {
@@ -122,7 +201,7 @@ export function buildWebPageNode({
     description,
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: `${siteConfig.url}/brand/quantalyt-og.png`,
+      url: `${siteConfig.url}${siteConfig.ogImagePath}`,
       width: 1200,
       height: 630,
     },
@@ -181,6 +260,38 @@ export function buildFaqNode(faqs: FaqItem[]) {
         text: faq.answer,
       },
     })),
+  };
+}
+
+export function buildCreativeWorkNode(project: ProjectItem) {
+  return {
+    "@type": "CreativeWork",
+    "@id": `${siteConfig.url}/work/${project.slug}#work`,
+    name: project.name,
+    description: project.shortDescription,
+    url: `${siteConfig.url}/work/${project.slug}`,
+    creator: { "@id": ORG_ID },
+    about: [project.industry, project.solutionType, ...project.technicalStack],
+  };
+}
+
+export function buildSoftwareAppNode(tool: AiLabTool) {
+  return {
+    "@type": "WebApplication",
+    "@id": `${siteConfig.url}/ai-lab/${tool.slug}#app`,
+    name: tool.name,
+    description: tool.longDescription,
+    url: `${siteConfig.url}/ai-lab/${tool.slug}`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any",
+    softwareVersion: tool.version,
+    datePublished: tool.publishedAt,
+    publisher: { "@id": ORG_ID },
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
   };
 }
 

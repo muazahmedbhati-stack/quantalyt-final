@@ -15,9 +15,21 @@ export const metadata = buildPageMetadata({
   title: LAB_TITLE,
   description: LAB_DESCRIPTION,
   path: "/ai-lab",
+  keywords: [
+    "free AI automation tools",
+    "AI workflow scope planner",
+    "lead scoring rubric calculator",
+    "CRM webhook JSON normalizer",
+    "Quantalyt AI Lab",
+  ],
 });
 
-export default function AiLabPage() {
+export default async function AiLabPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
+  const params = await searchParams;
   const breadcrumbs = [
     { name: "Home", path: "/" },
     { name: "AI Lab", path: "/ai-lab" },
@@ -67,7 +79,7 @@ export default function AiLabPage() {
 
       <section className="border-b border-[#24242C] bg-[#050505] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <AiLabDirectoryClient tools={aiLabTools} />
+          <AiLabDirectoryClient tools={aiLabTools} initialQuery={params.q ?? ""} />
         </div>
       </section>
 

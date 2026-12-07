@@ -45,6 +45,11 @@ export async function generateMetadata({
     title: article.metaTitle,
     description: article.metaDescription,
     path: `/blog/${article.slug}`,
+    keywords: [
+      article.category,
+      ...article.relatedServices.map((s) => s.label),
+      ...article.relatedLocations.map((l) => `web development ${l.label}`),
+    ],
     ogType: "article",
   });
 }

@@ -18,6 +18,13 @@ export const metadata = buildPageMetadata({
   title: CASE_STUDIES_TITLE,
   description: CASE_STUDIES_DESCRIPTION,
   path: "/case-studies",
+  keywords: [
+    "web development case studies",
+    "AI automation blueprints",
+    "voice AI case study",
+    "RAG chatbot architecture",
+    "CRM pipeline demo",
+  ],
 });
 
 const verificationStandards = [

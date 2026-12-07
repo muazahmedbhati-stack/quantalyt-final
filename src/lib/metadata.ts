@@ -5,6 +5,7 @@ interface BuildMetadataOptions {
   title: string;
   description: string;
   path: string;
+  keywords?: string[];
   noIndex?: boolean;
   ogType?: "website" | "article";
 }
@@ -19,6 +20,7 @@ export function buildPageMetadata({
   title,
   description,
   path,
+  keywords = [],
   noIndex = false,
   ogType = "website",
 }: BuildMetadataOptions): Metadata {
@@ -27,12 +29,18 @@ export function buildPageMetadata({
   const fullTitle = title.includes(siteConfig.name)
     ? title
     : `${title} | ${siteConfig.name}`;
+  const ogImageUrl = `${siteConfig.url}${siteConfig.ogImagePath}`;
+
+  const mergedKeywords = Array.from(
+    new Set([...keywords, ...siteConfig.seo.globalKeywords])
+  );
 
   return {
     title: {
       absolute: fullTitle,
     },
     description,
+    keywords: mergedKeywords,
     alternates: noIndex
       ? undefined
       : {
@@ -47,10 +55,11 @@ export function buildPageMetadata({
       locale: "en_US",
       images: [
         {
-          url: `${siteConfig.url}/brand/quantalyt-og.png`,
+          url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: `${siteConfig.name} — AI Automation & Web Development Agency`,
+          type: "image/png",
+          alt: `${siteConfig.name} — Web Development & AI Automation Agency`,
         },
       ],
     },
@@ -58,7 +67,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [`${siteConfig.url}/brand/quantalyt-og.png`],
+      images: [ogImageUrl],
     },
     robots: noIndex
       ? {

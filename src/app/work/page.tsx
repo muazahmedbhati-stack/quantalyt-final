@@ -14,6 +14,12 @@ export const metadata = buildPageMetadata({
   title: WORK_TITLE,
   description: WORK_DESCRIPTION,
   path: "/work",
+  keywords: [
+    "web engineering portfolio",
+    "AI system architecture gallery",
+    "custom AI tool portfolio",
+    "Next.js agency work",
+  ],
 });
 
 export default function WorkPage() {

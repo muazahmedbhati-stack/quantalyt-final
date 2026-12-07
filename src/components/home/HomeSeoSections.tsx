@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, Globe2, MapPin, ShieldCheck } from "lucide-react";
 import { serviceHubs } from "@/data/service-hubs";
-import { pakistanCities } from "@/data/locations";
+import { internationalCities, pakistanCities } from "@/data/locations";
 import { blogArticles } from "@/data/blog";
 import { homeComparisonRows, homeFaqs, homeGeoSummary } from "@/data/home-seo";
 import { AnswerSummaryBox } from "@/components/seo/AnswerSummaryBox";
@@ -138,16 +138,22 @@ export function HomeSeoSections() {
                     />
                   </Link>
                 ))}
-                <Link
-                  href="/contact"
-                  className="group flex min-h-12 items-center justify-between border border-[#24242C] bg-[#101014] px-3.5 py-2.5 text-xs font-medium text-[#C79AFF] transition-colors hover:border-[#8B2CFF] hover:text-white"
-                >
-                  <span>US · UK · UAE · EU · AU</span>
-                  <ArrowUpRight
-                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
+                {internationalCities.map((city) => (
+                  <Link
+                    key={city.slug}
+                    href={`/locations/${city.slug}`}
+                    className="group flex min-h-12 items-center justify-between border border-[#24242C] bg-[#101014] px-3.5 py-2.5 text-xs font-medium text-[#C79AFF] transition-colors hover:border-[#8B2CFF] hover:text-white"
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      <Globe2 className="h-3.5 w-3.5 text-[#8B2CFF]" aria-hidden="true" />
+                      <span>{city.city}</span>
+                    </span>
+                    <ArrowUpRight
+                      className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                ))}
               </div>
             </div>
           </Reveal>
